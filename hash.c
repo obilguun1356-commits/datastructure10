@@ -20,12 +20,12 @@ void ht_insert(HashTable *p_hash, const Student x)
  */
 int ht_hash(const char s[])
 {
-  unsigned long long hash = 0;
-  int i;
-for(i = 0; s[i] != '\0'; i++){
-   hash = hash * 31 + (unsigned char)s[i];
-}
-  return hash % HASH_TABLE_SIZE;
+        unsigned long long hash = 0;
+        int i;
+        for (i = 0; s[i] != '\0'; i++) {
+                hash = hash * 31 + (unsigned char)s[i];
+        }
+        return hash % HASH_TABLE_SIZE;
 }
 
 /*
@@ -34,21 +34,21 @@ for(i = 0; s[i] != '\0'; i++){
  */
 void ht_init(HashTable *p_hash)
 {
-    int i;
-    p_hash->h = (List *)malloc(sizeof(List) * HASH_TABLE_SIZE);
+        int i;
+        p_hash->h = (List *)malloc(sizeof(List) * HASH_TABLE_SIZE);
 
-    if (p_hash->h == NULL) {
-        fprintf(stderr, "Memory allocation failed\n");
-        exit(1);
-    }
+        if (p_hash->h == NULL) {
+                fprintf(stderr, "Memory allocation failed\n");
+                exit(1);
+        }
 
-    p_hash->len = 0;
+        p_hash->len = 0;
 
-    for (i = 0; i < HASH_TABLE_SIZE; i++) {
-        p_hash->h[i].head = NULL;
-        p_hash->h[i].tail = NULL;
-        p_hash->h[i].len = 0;
-    }
+        for (i = 0; i < HASH_TABLE_SIZE; i++) {
+                p_hash->h[i].head = NULL;
+                p_hash->h[i].tail = NULL;
+                p_hash->h[i].len = 0;
+        }
 }
 
 /*
@@ -57,13 +57,13 @@ void ht_init(HashTable *p_hash)
  */
 Student *ht_search(HashTable *p_hash, const char id[])
 {
-int h = ht_hash(id);
-  Elm *p_elm = l_search(&p_hash->h[h], id);
+        int h = ht_hash(id);
+        Elm *p_elm = l_search(&p_hash->h[h], id);
 
-  if (p_elm == NULL)
-    return NULL;
+        if (p_elm == NULL)
+                return NULL;
 
-  return &p_elm->x;
+        return &p_elm->x;
 }
 
 /*
@@ -73,15 +73,14 @@ int h = ht_hash(id);
  */
 void ht_update(HashTable *p_hash, const Student x)
 {
-       Student *p = ht_search(p_hash, x.id);
+        Student *p = ht_search(p_hash, x.id);
 
-  if(p != NULL){
-    strcpy(p->ovog, x.ovog);
-    strcpy(p->ner, x.ner);
-}
-else{
-  ht_insert(p_hash, x);
-}
+        if (p != NULL) {
+                strcpy(p->ovog, x.ovog);
+                strcpy(p->ner, x.ner);
+        } else {
+                ht_insert(p_hash, x);
+        }
 }
 
 /*
@@ -90,30 +89,29 @@ else{
  */
 void ht_del(HashTable *p_hash, const char id[])
 {
-int h = ht_hash(id);
+        int h = ht_hash(id);
 
+        Elm *p = p_hash->h[h].head;
+        Elm *prev = NULL;
 
-  Elm *p = p_hash->h[h].head;
-  Elm *prev = NULL;
+        while (p != NULL) {
+                if (strcmp(p->x.id, id) == 0) {
+                        if (prev == NULL)
+                                p_hash->h[h].head = p->next;
+                        else
+                                prev->next = p->next;
 
-  while (p != NULL){
-    if(strcmp(p->x.id, id) == 0){
+                        if (p == p_hash->h[h].tail)
+                                p_hash->h[h].tail = prev;
 
-      if(prev == NULL)
-        p_hash->h[h].head = p->next;
-      else
-        prev-> next = p-> next;
+                        free(p);
+                        p_hash->h[h].len--;
+                        return;
+                }
 
-   if (p == p_hash->h[h].tail)
-    p_hash->h[h].tail = prev;
-    free(p);
-    p_hash->h[h].len--;
- return;
-    }
-
-    prev p;
-    p = p->next;
-  }
+                prev = p;
+                p = p->next;
+        }
 }
 
 /*
