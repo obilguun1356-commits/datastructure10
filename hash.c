@@ -1,4 +1,7 @@
 #include "DS.h"
+#include <stdio.h>
+#include <stdlib.h>
+#include <string.h>
 
 /*
   Оюутны мэдээлэл оруулах функц: `p_hash`-ын зааж байгаа хайш хүснэгтэд
@@ -25,7 +28,7 @@ int ht_hash(const char s[])
         for (i = 0; s[i] != '\0'; i++) {
                 hash = hash * 31 + (unsigned char)s[i];
         }
-        return hash % HASH_TABLE_SIZE;
+        return (int)(hash % (unsigned long long)HASH_TABLE_SIZE);
 }
 
 /*
