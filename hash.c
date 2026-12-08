@@ -136,7 +136,7 @@ void ht_release(HashTable *p_hash)
 void student_print(FILE *fout, const Student *p)
 {
         if (p == NULL)
-                fprintf(fout, "xooson\n");
+                fprintf(fout, "hooson\n");
         else
                 fprintf(fout, "%s %s %s\n", p->ovog, p->ner, p->id);
 }
